@@ -3,7 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Prolific Ink â The Operating Layer for Serious Artists</title>
+<meta name="description" content="Prolific Ink runs the front desk for serious tattoo artists: every inquiry answered, deposits collected, sessions confirmed. West Covina, CA.">
+<script>document.documentElement.classList.add('js')</script>
+<title>Prolific Ink — The Operating Layer for Serious Artists</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -13,7 +15,7 @@
   :root {
     --ink: #0A0A0A;
     --gold: #C9A84C;
-    --gold-dim: #8a6e2e;
+    --gold-dim: #A8893F;
     --bone: #F5F0E8;
     --bone-dim: #c8c2b6;
     --mid: #1a1a1a;
@@ -332,7 +334,7 @@
     font-weight: 600;
   }
 
-  .what-label.negative { color: #6b3333; }
+  .what-label.negative { color: #C98A8A; }
   .what-label.positive { color: var(--gold); }
 
   .what-text {
@@ -499,7 +501,7 @@
   }
 
   .tier-features li::before {
-    content: 'â';
+    content: '—';
     color: var(--gold);
     flex-shrink: 0;
     font-family: 'DM Sans', sans-serif;
@@ -516,6 +518,7 @@
 
   .marquee-track {
     display: flex;
+    width: max-content;
     white-space: nowrap;
     animation: marquee 40s linear infinite;
     padding: 28px 0;
@@ -618,7 +621,7 @@
   .cta-fine {
     margin-top: 32px;
     font-size: 11px;
-    color: rgba(255,255,255,0.2);
+    color: #A39E96;
     letter-spacing: 0.1em;
   }
 
@@ -658,7 +661,7 @@
 
   .footer-links a {
     font-size: 12px;
-    color: rgba(255,255,255,0.3);
+    color: #A39E96;
     text-decoration: none;
     letter-spacing: 0.1em;
     transition: color 0.2s;
@@ -669,7 +672,7 @@
   .footer-right {
     text-align: right;
     font-size: 11px;
-    color: rgba(255,255,255,0.2);
+    color: #A39E96;
     line-height: 1.8;
     letter-spacing: 0.05em;
   }
@@ -691,7 +694,7 @@
   }
 
   /* SCROLL REVEAL */
-  .reveal {
+  .js .reveal {
     opacity: 0;
     transform: translateY(24px);
     transition: opacity 0.8s ease, transform 0.8s ease;
@@ -706,14 +709,37 @@
   @media (max-width: 900px) {
     nav { padding: 0 24px; }
     nav ul { display: none; }
+    .nav-toggle { display: flex; }
+    nav.open ul { display: flex; flex-direction: column; align-items: stretch; gap: 0; position: absolute; top: 100%; left: 0; right: 0; background: rgba(10,10,10,0.97); border-bottom: 1px solid rgba(201,168,76,0.12); padding: 8px 24px 20px; }
+    nav.open ul a { display: flex; align-items: center; min-height: 48px; font-size: 14px; }
+    nav.open ul .nav-cta { justify-content: center; margin-top: 8px; }
+    .what-row { grid-template-columns: 1fr; gap: 12px; }
+    .hero-vertical { display: none; }
     section { padding: 80px 24px; }
     .hero { padding: 120px 24px 60px; }
     .leak-grid { grid-template-columns: 1fr; gap: 48px; }
     .how-steps { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 600px) {
+    .how-steps { grid-template-columns: 1fr; }
     .tiers-grid { grid-template-columns: 1fr; }
     footer { grid-template-columns: 1fr; gap: 24px; }
     .footer-right { text-align: left; }
     .section-divider { margin: 0 24px; }
+  }
+  .nav-toggle { display: none; flex-direction: column; justify-content: center; gap: 5px; width: 44px; height: 44px; background: none; border: 0; cursor: pointer; padding: 10px; }
+  .nav-toggle span { display: block; height: 2px; background: var(--bone, #F0ECE4); transition: transform 0.24s ease, opacity 0.24s ease; }
+  nav.open .nav-toggle span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  nav.open .nav-toggle span:nth-child(2) { opacity: 0; }
+  nav.open .nav-toggle span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+  .nav-cta { min-height: 44px; display: inline-flex; align-items: center; }
+  .footer-links a { display: inline-flex; align-items: center; min-height: 44px; }
+  .tiers-note { margin-top: 32px; text-align: center; color: #A39E96; font-size: 15px; }
+  :where(a, button, input, select, textarea):focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+    .marquee-track { animation: none; }
+    .js .reveal { opacity: 1; transform: none; }
   }
 </style>
 </head>
@@ -725,7 +751,8 @@
     Prolific Ink
     <span>Operating Infrastructure</span>
   </a>
-  <ul>
+  <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span><span></span></button>
+  <ul id="nav-links">
     <li><a href="#how">How It Works</a></li>
     <li><a href="#tiers">Tiers</a></li>
     <li><a href="#apply" class="nav-cta">Apply Now</a></li>
@@ -744,9 +771,9 @@
   </p>
   <div class="hero-actions">
     <a href="#apply" class="btn-primary">Install the System</a>
-    <a href="#how" class="btn-ghost">See How It Works â</a>
+    <a href="#how" class="btn-ghost">See How It Works →</a>
   </div>
-  <span class="hero-vertical">Prolific Ink â West Covina, CA</span>
+  <span class="hero-vertical">Prolific Ink — West Covina, CA</span>
 </section>
 
 <div class="section-divider"></div>
@@ -761,12 +788,12 @@
       </h2>
     </div>
     <div class="reveal">
-      <div class="leak-counter" id="counter">$0</div>
+      <div class="leak-counter" id="counter">$32,500</div>
       <p class="leak-counter-label">Lost per year to broken infrastructure</p>
       <ul class="leak-items">
         <li class="leak-item">
           <span class="leak-num">01</span>
-          <span>The DM that came in at 1AM got no response until 10AM â after they booked someone else</span>
+          <span>The DM that came in at 1AM got no response until 10AM — after they booked someone else</span>
         </li>
         <li class="leak-item">
           <span class="leak-num">02</span>
@@ -782,7 +809,7 @@
         </li>
         <li class="leak-item">
           <span class="leak-num">05</span>
-          <span>The artist answering booking questions between sessions â while tattooing</span>
+          <span>The artist answering booking questions between sessions — while tattooing</span>
         </li>
       </ul>
     </div>
@@ -805,7 +832,7 @@
     </div>
     <div class="what-row">
       <span class="what-label negative">Not an App</span>
-      <p class="what-text">Artists do not need another app to manage. <strong>They need a system that manages itself.</strong> Prolific Ink is the layer that runs underneath â visible only in results.</p>
+      <p class="what-text">Artists do not need another app to manage. <strong>They need a system that manages itself.</strong> Prolific Ink is the layer that runs underneath — visible only in results.</p>
     </div>
     <div class="what-row">
       <span class="what-label positive">What It Is</span>
@@ -825,7 +852,7 @@
         <svg viewBox="0 0 24 24"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
       </div>
       <h3>Intake</h3>
-      <p>Every inquiry is captured and responded to â at 1AM or 1PM. No lead waits. No DM goes cold. The intake process qualifies clients before they reach the calendar.</p>
+      <p>Every inquiry is captured and responded to — at 1AM or 1PM. No lead waits. No DM goes cold. The intake process qualifies clients before they reach the calendar.</p>
     </div>
     <div class="how-step reveal" data-num="02">
       <div class="how-step-icon">
@@ -839,7 +866,7 @@
         <svg viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
       </div>
       <h3>Confirmation</h3>
-      <p>Every appointment gets a confirmation sequence. The client is reminded. The details are confirmed. The no-show rate drops. This is not luck â it is infrastructure.</p>
+      <p>Every appointment gets a confirmation sequence. The client is reminded. The details are confirmed. The no-show rate drops. This is not luck — it is infrastructure.</p>
     </div>
     <div class="how-step reveal" data-num="04">
       <div class="how-step-icon">
@@ -860,12 +887,12 @@
     <span class="marquee-item"><span class="marquee-dot"></span>The client judges the booking process before they ever see your portfolio.</span>
     <span class="marquee-item"><span class="marquee-dot"></span>A system that runs without you is not a replacement for you. It is a protection of you.</span>
     <span class="marquee-item"><span class="marquee-dot"></span>Serious artists deserve serious infrastructure.</span>
-    <span class="marquee-item"><span class="marquee-dot"></span>Your art gets them interested. Your system gets them booked.</span>
-    <span class="marquee-item"><span class="marquee-dot"></span>Every hour in the DMs is an hour not spent in the chair.</span>
-    <span class="marquee-item"><span class="marquee-dot"></span>The no-show is not bad luck. It is what happens when there is no confirmation system.</span>
-    <span class="marquee-item"><span class="marquee-dot"></span>The client judges the booking process before they ever see your portfolio.</span>
-    <span class="marquee-item"><span class="marquee-dot"></span>A system that runs without you is not a replacement for you. It is a protection of you.</span>
-    <span class="marquee-item"><span class="marquee-dot"></span>Serious artists deserve serious infrastructure.</span>
+    <span class="marquee-item" aria-hidden="true"><span class="marquee-dot"></span>Your art gets them interested. Your system gets them booked.</span>
+    <span class="marquee-item" aria-hidden="true"><span class="marquee-dot"></span>Every hour in the DMs is an hour not spent in the chair.</span>
+    <span class="marquee-item" aria-hidden="true"><span class="marquee-dot"></span>The no-show is not bad luck. It is what happens when there is no confirmation system.</span>
+    <span class="marquee-item" aria-hidden="true"><span class="marquee-dot"></span>The client judges the booking process before they ever see your portfolio.</span>
+    <span class="marquee-item" aria-hidden="true"><span class="marquee-dot"></span>A system that runs without you is not a replacement for you. It is a protection of you.</span>
+    <span class="marquee-item" aria-hidden="true"><span class="marquee-dot"></span>Serious artists deserve serious infrastructure.</span>
   </div>
 </div>
 
@@ -874,17 +901,17 @@
   <div class="tiers-intro reveal">
     <div class="section-label">Operational Tiers</div>
     <h2>The System Is Not a Feature Package.<br>It Is an <span style="color:var(--gold)">Operational State.</span></h2>
-    <p style="margin-top:24px">Tiers describe the level at which your studio operates â not the features you unlock. Understand what changes before you see what it costs.</p>
+    <p style="margin-top:24px">Tiers describe the level at which your studio operates — not the features you unlock. Understand what changes before you see what it costs.</p>
   </div>
   <div class="tiers-grid">
     <div class="tier-card reveal">
       <div class="tier-name">Bronze</div>
-      <div class="tier-price">$350 + 8%</div>
+      <div class="tier-price">$497/mo</div>
       <div class="tier-state">Operational State</div>
       <p class="tier-desc">The system stops the bleeding. The studio stops losing leads to slow responses and unprotected time.</p>
       <ul class="tier-features">
-        <li>Intake management â every inquiry captured and responded to</li>
-        <li>Deposit collection â automated request and follow-up</li>
+        <li>Intake management — every inquiry captured and responded to</li>
+        <li>Deposit collection — automated request and follow-up</li>
         <li>Appointment confirmation sequence</li>
         <li>Basic no-show recovery</li>
         <li>24/7 inbox coverage</li>
@@ -893,7 +920,7 @@
     <div class="tier-card featured reveal">
       <span class="tier-badge">Most Installed</span>
       <div class="tier-name">Silver</div>
-      <div class="tier-price">$700 + 8%</div>
+      <div class="tier-price">$697/mo</div>
       <div class="tier-state">Operational State</div>
       <p class="tier-desc">The system starts working toward the future. The studio has a booking engine and a content direction that compounds over time.</p>
       <ul class="tier-features">
@@ -906,7 +933,7 @@
     </div>
     <div class="tier-card reveal">
       <div class="tier-name">Gold</div>
-      <div class="tier-price">$1,000 + 8%</div>
+      <div class="tier-price">$997/mo</div>
       <div class="tier-state">Operational State</div>
       <p class="tier-desc">The studio operates at the level most studios aspire to. Every client touchpoint feels as premium as the work that follows it.</p>
       <ul class="tier-features">
@@ -918,6 +945,7 @@
       </ul>
     </div>
   </div>
+  <p class="tiers-note reveal">One-time $497 setup. No commission on your deposits, ever. Gold Ads is $1,197/mo.</p>
 </section>
 
 <!-- MANIFESTO -->
@@ -925,7 +953,7 @@
   <blockquote class="reveal">
     "The enemy is not the competition.<br>The enemy is every hour an artist spends<br>doing work the <span class="gold">system should have handled.</span>"
   </blockquote>
-  <cite>â Derrick Valerio, Founder</cite>
+  <cite>— Derrick Valerio, Founder</cite>
 </div>
 
 <!-- FINAL CTA -->
@@ -955,11 +983,11 @@
     <a href="/privacy">Privacy Policy</a>
     <a href="/terms">Terms of Service</a>
     <a href="/sms-policy">SMS Policy</a>
-    <a href="/contact">support@prolificink.com</a>
-    <a href="tel:6266251066">(626) 625-1066</a>
+    <a href="mailto:help@prolificink.org">help@prolificink.org</a>
+    <a href="tel:+16266251066">(626) 625-1066</a>
   </div>
   <div class="footer-right">
-    Â© 2026 Prolific Ink<br>
+    © 2027 Prolific Ink<br>
     2203 E Alaska St, West Covina CA 91791<br>
     <br>
     Protect the Art. Own Your Time.<br>Respect Your Passion.
@@ -967,8 +995,18 @@
 </footer>
 
 <script>
-  // Scroll reveal
+  // Phone menu: the three-line button opens and closes the links.
+  const navEl = document.querySelector('nav');
+  const toggle = document.querySelector('.nav-toggle');
+  const setMenu = (open) => { navEl.classList.toggle('open', open); toggle.setAttribute('aria-expanded', String(open)); toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu'); };
+  toggle.addEventListener('click', () => setMenu(!navEl.classList.contains('open')));
+  navEl.querySelectorAll('ul a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && navEl.classList.contains('open')) { setMenu(false); toggle.focus(); } });
+
+  // Scroll reveal (without IntersectionObserver, show everything at once)
   const reveals = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window)) { reveals.forEach(el => el.classList.add('visible')); }
+  else {
   const observer = new IntersectionObserver((entries) => {
     entries.forEach((entry, i) => {
       if (entry.isIntersecting) {
@@ -978,12 +1016,15 @@
     });
   }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
   reveals.forEach(el => observer.observe(el));
+  }
 
   // Counter animation
   const counterEl = document.getElementById('counter');
   const target = 32500;
   let started = false;
 
+  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  counterEl.textContent = '$0';
   const counterObserver = new IntersectionObserver((entries) => {
     if (entries[0].isIntersecting && !started) {
       started = true;
@@ -1002,13 +1043,14 @@
     }
   }, { threshold: 0.5 });
   counterObserver.observe(counterEl);
+  }
 
   // Nav shrink on scroll
   const nav = document.querySelector('nav');
+  nav.style.transition = 'height 0.3s ease';
   window.addEventListener('scroll', () => {
     nav.style.height = window.scrollY > 60 ? '56px' : '72px';
-    nav.style.transition = 'height 0.3s ease';
-  });
+  }, { passive: true });
 </script>
 </body>
 </html>
