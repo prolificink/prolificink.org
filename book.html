@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Book a Session — Prolific Ink</title>
+<meta name="description" content="Ask for a tattoo session through Prolific Ink. Choose whether to get appointment texts.">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--ink:#0A0A0A;--gold:#C9A84C;--bone:#F5F0E8;--bone-dim:#c8c2b6;--mid:#141414}
+body{background:var(--ink);color:var(--bone);font-family:'DM Sans',sans-serif;font-size:16px;line-height:1.75}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:0 48px;height:64px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(201,168,76,.12);background:rgba(10,10,10,.95);backdrop-filter:blur(12px)}
+.nav-logo{font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:.12em;color:var(--gold);text-decoration:none}
+.nav-back{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--bone-dim);text-decoration:none}
+.wrap{max-width:760px;margin:0 auto;padding:112px 48px 80px}
+.lbl{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:16px}
+h1{font-family:'Bebas Neue',sans-serif;font-size:52px;line-height:.95;color:var(--bone);margin-bottom:10px}
+.sub{font-size:16px;color:var(--bone-dim);font-weight:300;margin-bottom:56px}
+.card{background:var(--mid);border:1px solid rgba(201,168,76,.15);border-radius:8px;padding:28px 32px;margin-bottom:20px}
+.card-label{font-size:10px;letter-spacing:.25em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+.card-val{font-size:18px;color:var(--bone);font-weight:500;margin-bottom:4px}
+.card-val a{color:var(--gold);text-decoration:none}
+.card-note{font-size:13px;color:var(--bone-dim);font-weight:300}
+.divider{border:none;border-top:1px solid rgba(255,255,255,.06);margin:44px 0}
+h2{font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:18px}
+p{font-size:15px;color:var(--bone-dim);line-height:1.8;margin-bottom:14px;font-weight:300}
+p strong{color:var(--bone);font-weight:500}
+ul{list-style:none;margin:0 0 14px;display:flex;flex-direction:column;gap:8px}
+li{font-size:15px;color:var(--bone-dim);font-weight:300;padding-left:18px;position:relative;line-height:1.7}
+li::before{content:'—';color:var(--gold);position:absolute;left:0}
+footer{border-top:1px solid rgba(201,168,76,.1);padding:36px 48px;max-width:760px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.fl{display:flex;gap:20px;flex-wrap:wrap}
+.fl a{font-size:12px;color:#A39E96;text-decoration:none}
+.fc{font-size:11px;color:#A39E96}
+@media(max-width:600px){nav{padding:0 20px}.wrap{padding:96px 20px 56px}h1{font-size:38px}footer{padding:28px 20px}}
+  :where(a, button, input, select, textarea):focus-visible{outline:2px solid #C9A84C;outline-offset:3px}
+form{display:flex;flex-direction:column;gap:18px;margin-bottom:28px}
+label.f{display:flex;flex-direction:column;gap:6px;font-size:13px;letter-spacing:.06em;color:var(--bone)}
+label.f input,label.f textarea{background:var(--mid);border:1px solid rgba(201,168,76,.25);border-radius:6px;color:var(--bone);font:inherit;font-size:16px;padding:12px 14px;min-height:48px}
+label.f small{color:#A39E96;font-size:12px;letter-spacing:0}
+.consent{display:flex;gap:12px;align-items:flex-start;background:var(--mid);border:1px solid rgba(201,168,76,.15);border-radius:8px;padding:16px}
+.consent input{width:22px;height:22px;margin-top:3px;flex:none;accent-color:#C9A84C}
+.consent label{font-size:14px;line-height:1.6;color:var(--bone-dim)}
+.consent a{color:var(--gold)}
+button.send{background:var(--gold);color:var(--ink);border:0;border-radius:6px;font:inherit;font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:13px;min-height:48px;cursor:pointer}
+.status{font-size:14px;color:var(--bone)}
+</style>
+</head>
+<body>
+<nav><a href="/" class="nav-logo">Prolific Ink</a><a href="/" class="nav-back">← Home</a></nav>
+<main class="wrap">
+  <p class="lbl">Booking</p>
+  <h1>Book a Session</h1>
+  <p class="sub">Tell us what you want and when. We'll reply to set up your consultation and deposit.</p>
+
+  <form id="book" novalidate>
+    <label class="f">Your name
+      <input name="name" autocomplete="name" required>
+    </label>
+    <label class="f">Mobile phone
+      <input name="phone" type="tel" autocomplete="tel" inputmode="tel" required>
+      <small>We use this to reach you about your booking.</small>
+    </label>
+    <label class="f">Email
+      <input name="email" type="email" autocomplete="email">
+    </label>
+    <label class="f">What do you want done?
+      <textarea name="idea" rows="4" placeholder="Style, size, placement, and the dates that work for you"></textarea>
+    </label>
+
+    <!-- SMS consent: separate, unchecked, optional. Booking works without it. -->
+    <div class="consent">
+      <input type="checkbox" id="sms-consent" name="sms_consent" value="yes">
+      <label for="sms-consent">Yes, text me appointment reminders, booking confirmations, deposit notices and aftercare messages from Prolific Ink at the mobile number above. Message frequency varies. Message and data rates may apply. Reply HELP for help and STOP to opt out at any time. Consent isn't required to book. See our <a href="/privacy">Privacy Policy</a> and <a href="/terms">Terms of Service</a>.</label>
+    </div>
+
+    <button class="send" type="submit">Send my request</button>
+    <p class="status" id="status" role="status"></p>
+  </form>
+
+  <p>You can also email <a href="mailto:help@prolificink.org" style="color:var(--gold)">help@prolificink.org</a> or call <a href="tel:+16266251066" style="color:var(--gold)">(626) 625-1066</a>.</p>
+</main>
+<footer>
+  <div class="fl"><a href="/privacy">Privacy Policy</a><a href="/terms">Terms of Service</a><a href="/sms-policy">SMS Policy</a><a href="/contact">Contact</a></div>
+  <span class="fc">© 2027 Prolific Ink</span>
+</footer>
+<script>
+  // Where requests go. Leave empty until a form endpoint (for example an n8n
+  // webhook) is set up; until then the request opens as an email instead.
+  const ENDPOINT = '';
+  const form = document.getElementById('book');
+  const status = document.getElementById('status');
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const d = Object.fromEntries(new FormData(form));
+    if (!d.name || !d.phone) { status.textContent = 'Add your name and mobile phone, then send.'; return; }
+    d.sms_consent = form.elements.sms_consent.checked ? 'yes' : 'no';
+    d.consent_text = d.sms_consent === 'yes' ? document.querySelector('label[for=sms-consent]').textContent.trim() : '';
+    d.submitted_at = new Date().toISOString();
+    d.page = location.href;
+    if (ENDPOINT) {
+      try {
+        const r = await fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d) });
+        status.textContent = r.ok ? "Thanks. We'll be in touch within one business day." : "That didn't go through. Please email help@prolificink.org.";
+        if (r.ok) form.reset();
+      } catch { status.textContent = "That didn't go through. Please email help@prolificink.org."; }
+      return;
+    }
+    const body = `Name: ${d.name}\nMobile: ${d.phone}\nEmail: ${d.email || ''}\nRequest: ${d.idea || ''}\nText messages: ${d.sms_consent}\nSent: ${d.submitted_at}`;
+    location.href = 'mailto:help@prolificink.org?subject=' + encodeURIComponent('Booking request') + '&body=' + encodeURIComponent(body);
+  });
+</script>
+</body>
+</html>
